@@ -1,4 +1,5 @@
 import { ref, watch } from 'vue'
+import { presetQuestions } from '../data/presetQuestions.js'
 
 const STORAGE_KEY = 'interview-quiz'
 
@@ -30,7 +31,16 @@ function getDefaultData() {
   }
 }
 
-const data = ref(loadAll() || getDefaultData())
+const existing = loadAll()
+const data = ref(existing || getDefaultData())
+
+if (!existing) {
+  const now = Date.now()
+  presetQuestions.forEach(q => {
+    q.createdAt = now
+    data.value.questions.push({ ...q })
+  })
+}
 
 watch(data, (val) => saveAll(val), { deep: true })
 
