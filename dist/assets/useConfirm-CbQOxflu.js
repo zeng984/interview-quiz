@@ -1,0 +1,1 @@
+import{r as t}from"./index-JY3YNEYR.js";const e=t(!1),u=t(""),f=t("确认删除");let n=null;function m(){function a(c,r={}){return u.value=c,f.value=r.confirmText||"确认删除",e.value=!0,new Promise(i=>{n=i})}function o(){e.value=!1,n==null||n(!0)}function l(){e.value=!1,n==null||n(!1)}return{visible:e,message:u,confirmText:f,show:a,onConfirm:o,onCancel:l}}export{m as u};
